@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tip Calculator</h1>
+            <p>Calculate how much to tip based on your bill amount and service quality</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="calculator-form">
+                <div class="input-group">
+                    <label for="bill-amount">Bill Amount</label>
+                    <div class="input-with-icon">
+                        <input type="number" id="bill-amount">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Tip Percentage</label>
+                    <div class="tip-options">
+                        <div class="tip-option" data-percent="5">bad</div>
+                        <div class="tip-option" data-percent="18">not bad</div>
+                        <div class="tip-option" data-percent="20">good</div>
+                        <div class="tip-option" data-percent="25">Amazing</div>
+                        <div class="tip-option custom-tip">
+                            <input type="number" id="custom-tip" placeholder="Custom %" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Split Bill</label>
+                    <div class="split-control">
+                        <div class="split-buttons">
+                            <button class="split-btn" id="split-decrease">-</button>
+                            <button class="split-btn" id="split-increase">+</button>
+                        </div>
+                        <div class="split-display">
+                            <span id="split-count">1</span> Person(s)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calculator-results">
+                <div class="result-item">
+                    <div class="result-label">
+                        <h3>Tip Amount</h3>
+                        <p>Per person</p>
+                    </div>
+                    <div class="result-value">
+                        <div class="amount" id="tip-amount">0.00</div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">
+                        <h3>Total Amount</h3>
+                        <p>Per person</p>
+                    </div>
+                    <div class="result-value">
+                        <div class="amount total-amount" id="total-amount">0.00</div>
+                        <div class="per-person" id="per-person-text">Total for 1 person</div>
+                    </div>
+                </div>
+
+                <button class="reset-btn" id="reset-btn"> Reset Calculator
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+</body>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .calculator-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .calculator-form {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+        }
+
+        .calculator-results {
+            flex: 1;
+            min-width: 300px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .tip-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .tip-option {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .tip-option:hover {
+            background-color: #e9ecef;
+        }
+
+        .tip-option.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .custom-tip {
+            grid-column: span 2;
+        }
+
+        .custom-tip input {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .split-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .split-buttons {
+            display: flex;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #e9ecef;
+        }
+
+        .split-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            transition: all 0.2s;
+        }
+
+        .split-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .split-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .split-display {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .result-label h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #ecf0f1;
+        }
+
+        .result-label p {
+            color: #bdc3c7;
+            font-size: 0.95rem;
+        }
+
+        .result-value {
+            text-align: right;
+        }
+
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .per-person {
+            font-size: 1rem;
+            color: #bdc3c7;
+        }
+
+        .total-amount {
+            color: #2ecc71;
+        }
+
+        .reset-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .reset-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-card {
+                flex-direction: column;
+            }
+            
+            .calculator-form, .calculator-results {
+                padding: 30px;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .amount {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tip-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .custom-tip {
+                grid-column: span 2;
+            }
+        }
+    </style>
+<script>
+    
+const billInput = document.getElementById('bill-amount');
+const tipOptions = document.querySelectorAll('.tip-option');
+const customTip = document.getElementById('custom-tip');
+const splitCount = document.getElementById('split-count');
+const tipAmount = document.getElementById('tip-amount');
+const totalAmount = document.getElementById('total-amount');
+const perPersonText = document.getElementById('per-person-text');
+const splitDecrease = document.getElementById('split-decrease');
+const splitIncrease = document.getElementById('split-increase');
+const resetBtn = document.getElementById('reset-btn');
+
+
+let tipPercent = 0;
+let split = 1;
+
+
+function calculate() {
+    const bill = parseFloat(billInput.value) || 0;
+    const tip = bill * (tipPercent / 100);
+    const total = bill + tip;
+    
+    
+    const tipPerPerson = tip / split;
+    const totalPerPerson = total / split;
+    
+    
+    tipAmount.textContent = tipPerPerson.toFixed(2);
+    totalAmount.textContent = totalPerPerson.toFixed(2);
+    perPersonText.textContent = split === 1 ? "Total for 1 person" : `Each of ${split} people pays`;
+}
+
+
+billInput.addEventListener('input', calculate);
+
+
+tipOptions.forEach(option => {
+    if (!option.classList.contains('custom-tip')) {
+        option.addEventListener('click', function() {
+            tipOptions.forEach(opt => opt.classList.remove('active'));
+            this.classList.add('active');
+            tipPercent = parseInt(this.getAttribute('data-percent'));
+            customTip.value = '';
+            calculate();
+        });
+    }
+});
+
+customTip.addEventListener('input', function() {
+    tipOptions.forEach(opt => opt.classList.remove('active'));
+    tipPercent = parseFloat(this.value) || 0;
+    calculate();
+});
+
+
+splitDecrease.addEventListener('click', function() {
+    if (split > 1) {
+        split--;
+        splitCount.textContent = split;
+        calculate();
+    }
+});
+
+splitIncrease.addEventListener('click', function() {
+    split++;
+    splitCount.textContent = split;
+    calculate();
+});
+
+
+resetBtn.addEventListener('click', function() {
+    billInput.value = '';
+    tipOptions.forEach(opt => opt.classList.remove('active'));
+    customTip.value = '';
+    tipPercent = 0;
+    split = 1;
+    splitCount.textContent = '1';
+    calculate();
+});
+
+calculate();
+    </script>
+</html>
